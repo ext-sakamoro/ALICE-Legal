@@ -4,6 +4,9 @@ All notable changes to ALICE-Legal will be documented in this file.
 
 ## [Unreleased]
 
+### Security
+- 依存: alice-sign を 0.2 に上げた (ed25519-dalek 3 / curve25519-dalek 5.1.0) RUSTSEC-2026-0620 (curve25519-dalek 4.x の AVX-512 backend の scalar 乗算) の版を lock から外す 鍵・署名の byte 列は同じ (alice-sign の golden で固定)
+
 ### 破壊的変更
 - 監査の log を entry ごとに連鎖させた: `AuditEntry::prev_hash` (log id と前の entry の記録全体の v2 識別子、最初の entry は log id と sequence 0 の識別子)、`AuditLog::head` と `AuditLog::verify_chain(&head)` を追加 `AuditLog::new()` は `AuditLog::new(log_id)` に変わり、`Default` を外した 検出するもの・しないもの (log の外に持った head に対してだけ切り詰めと延長を検出する) は `audit` の module doc に記載
 - `AuditEventKind` に `DocumentAnalyzed` / `TemplateCompiled` を追加 (網羅の match は新しい kind を扱う必要がある)
