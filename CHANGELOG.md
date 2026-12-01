@@ -5,6 +5,7 @@ All notable changes to ALICE-Legal will be documented in this file.
 ## [Unreleased]
 
 ### Security
+- 依存: alice-sign を 0.3 (main 8103766) に上げた 公開鍵は alice-sign の側で読む時に点を検査する (曲線上にない・正規形でない・小さい位数の鍵を拒否) ので、`SignedContract::verify_threshold` が同じ鍵の別の byte 表現を別の署名者として数えることはない 鍵・署名の byte 列は同じ
 - 依存: alice-sign を 0.2 に上げた (ed25519-dalek 3 / curve25519-dalek 5.1.0) RUSTSEC-2026-0620 (curve25519-dalek 4.x の AVX-512 backend の scalar 乗算) の版を lock から外す 鍵・署名の byte 列は同じ (alice-sign の golden で固定)
 
 ### 破壊的変更

@@ -9,7 +9,7 @@ license = "LicenseRef-Proprietary"
 repository = "https://github.com/ext-sakamoro/ALICE-Legal"
 
 [dependencies]
-alice-sign = { version = "0.2", git = "https://github.com/ext-sakamoro/ALICE-Sign", branch = "main", features = ["timestamp"] }
+alice-sign = { version = "0.3", git = "https://github.com/ext-sakamoro/ALICE-Sign", branch = "main", features = ["timestamp"] }
 alice-zip = { version = "0.12", git = "https://github.com/ext-sakamoro/ALICE-Zip", branch = "main", default-features = false }
 
 [lib]
