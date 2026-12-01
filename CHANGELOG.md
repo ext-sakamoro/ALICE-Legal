@@ -5,6 +5,7 @@ All notable changes to ALICE-Legal will be documented in this file.
 ## [Unreleased]
 
 ### Security
+- 依存: alice-sign を 0.3 (main 8103766) に上げた 公開鍵は alice-sign の側で読む時に点を検査する (曲線上にない・正規形でない・小さい位数の鍵を拒否) ので、`SignedContract::verify_threshold` が同じ鍵の別の byte 表現を別の署名者として数えることはない 鍵・署名の byte 列は同じ
 - 依存: alice-sign を 0.2 に上げた (ed25519-dalek 3 / curve25519-dalek 5.1.0) RUSTSEC-2026-0620 (curve25519-dalek 4.x の AVX-512 backend の scalar 乗算) の版を lock から外す 鍵・署名の byte 列は同じ (alice-sign の golden で固定)
 
 ### 破壊的変更
@@ -18,6 +19,7 @@ All notable changes to ALICE-Legal will be documented in this file.
 - FFI: `alice_procedure_verify_chain(proc, head)` (32 byte の head を取る) に変更し、`alice_procedure_head(proc, out)` を追加 UE5 / Unity binding も同じ
 
 ### Changed
+- CI: 公開文の検査 (`scripts/public_text.sh` / `.github/workflows/public-text.yml` / `scripts/test_public_text.py`) を ALICE-Audit の版にそろえ、検査器の pin を ALICE-Law a5824065 に上げた 枝の最初の push はその push が新しく公開する commit だけを読む
 - 依存: alice-zip を 0.12 に (展開は上限付きだけの版、この crate は展開を呼ばない) lock は alice-zip 6c5fc8b / alice-det-math 6269efc、記録の識別子は不変 (`LawIdHasher` の golden で確かめた)
 
 ### Added
