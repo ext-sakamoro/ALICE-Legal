@@ -142,7 +142,7 @@ impl SignedContract {
         }
         let mut seen = std::collections::HashSet::new();
         for (pk, _) in &self.signatures {
-            seen.insert(pk.0);
+            seen.insert(*pk.as_bytes());
         }
         seen.len() >= min_signers
     }
@@ -260,7 +260,7 @@ mod tests {
 
     #[test]
     fn single_signature_verifies() {
-        let kp = KeyPair::from_seed([1u8; 32]);
+        let kp = KeyPair::from_seed(&[1u8; 32]);
         let mut sc = SignedContract::new(record("C-1"));
         sc.sign(&kp);
         assert!(sc.verify());
@@ -268,7 +268,7 @@ mod tests {
 
     #[test]
     fn tampered_record_breaks_signature() {
-        let kp = KeyPair::from_seed([1u8; 32]);
+        let kp = KeyPair::from_seed(&[1u8; 32]);
         let mut sc = SignedContract::new(record("C-1"));
         sc.sign(&kp);
         sc.record.id = "C-2".into();
@@ -277,8 +277,8 @@ mod tests {
 
     #[test]
     fn threshold_counts_distinct_signers() {
-        let a = KeyPair::from_seed([1u8; 32]);
-        let b = KeyPair::from_seed([2u8; 32]);
+        let a = KeyPair::from_seed(&[1u8; 32]);
+        let b = KeyPair::from_seed(&[2u8; 32]);
         let mut sc = SignedContract::new(record("C-1"));
         sc.sign(&a);
         sc.sign(&b);
@@ -295,7 +295,7 @@ mod tests {
 
     #[test]
     fn log_head_advances_with_appends() {
-        let a = KeyPair::from_seed([1u8; 32]);
+        let a = KeyPair::from_seed(&[1u8; 32]);
         let mut log = ContractLog::new();
         let mut c1 = SignedContract::new(record("C-1"));
         c1.sign(&a);
@@ -310,7 +310,7 @@ mod tests {
 
     #[test]
     fn tampering_contract_breaks_log_verification() {
-        let a = KeyPair::from_seed([1u8; 32]);
+        let a = KeyPair::from_seed(&[1u8; 32]);
         let mut log = ContractLog::new();
         let mut c1 = SignedContract::new(record("C-1"));
         c1.sign(&a);
@@ -328,8 +328,8 @@ mod tests {
 
     #[test]
     fn timestamp_verifies_when_attached() {
-        let signer = KeyPair::from_seed([1u8; 32]);
-        let tsa = KeyPair::from_seed([2u8; 32]);
+        let signer = KeyPair::from_seed(&[1u8; 32]);
+        let tsa = KeyPair::from_seed(&[2u8; 32]);
         let mut sc = SignedContract::new(record("C-1"));
         sc.sign(&signer);
         sc.attach_timestamp(&tsa, 1_720_000_000, 0);
@@ -338,8 +338,8 @@ mod tests {
 
     #[test]
     fn tampering_record_breaks_timestamp() {
-        let signer = KeyPair::from_seed([1u8; 32]);
-        let tsa = KeyPair::from_seed([2u8; 32]);
+        let signer = KeyPair::from_seed(&[1u8; 32]);
+        let tsa = KeyPair::from_seed(&[2u8; 32]);
         let mut sc = SignedContract::new(record("C-1"));
         sc.sign(&signer);
         sc.attach_timestamp(&tsa, 1_720_000_000, 0);
@@ -349,7 +349,7 @@ mod tests {
 
     #[test]
     fn merkle_root_matches_manual_build() {
-        let a = KeyPair::from_seed([1u8; 32]);
+        let a = KeyPair::from_seed(&[1u8; 32]);
         let mut log = ContractLog::new();
         for i in 0..4 {
             let mut c = SignedContract::new(record(&format!("C-{i}")));
